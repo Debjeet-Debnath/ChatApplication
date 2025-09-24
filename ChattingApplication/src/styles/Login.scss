@@ -1,0 +1,119 @@
+// src/styles/Login.scss
+@use '../App.scss' as *;
+@use 'sass:color';
+
+.login-container {
+  @include flex-center;
+  min-height: 100vh;
+  background: $secondary-gradient;
+  padding: 20px;
+}
+
+.login-card {
+  @include card-style;
+  width: 100%;
+  max-width: 400px;
+
+  h1 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: $text-color;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+}
+
+.login-subtitle {
+  text-align: center;
+  color: $text-light;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-weight: 600;
+    color: $text-color;
+    font-size: 0.9rem;
+  }
+
+  input {
+    @include input-style;
+  }
+}
+
+.input-hint {
+  font-size: 0.75rem;
+  color: $text-lighter;
+  margin-top: 0.25rem;
+}
+
+.error-message {
+  background-color: color.adjust($error-color, $lightness: 40%);
+  color: $error-color;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 4px solid $error-color;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.login-button {
+  @include button-style;
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.login-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  border-top: 1px solid $border-color;
+  padding-top: 1rem;
+
+  p {
+    font-size: 0.8rem;
+    color: $text-lighter;
+    margin: 0.25rem 0;
+
+    &:first-child {
+      font-weight: 600;
+      color: $text-light;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .login-container {
+    padding: 10px;
+  }
+
+  .login-card {
+    padding: 1.5rem;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .login-form {
+    gap: 1rem;
+  }
+
+  .login-button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+}

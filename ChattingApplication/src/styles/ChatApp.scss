@@ -1,0 +1,136 @@
+// src/styles/ChatApp.scss
+@use '../App.scss' as *;
+@use 'sass:color';
+
+.chat-app {
+  display: flex;
+  flex-direction: column;
+  height: 85vh; // Reduced height
+  max-height: 700px; // Maximum height
+  width: 90%; // Reduced width
+  max-width: 600px; // Maximum width
+  margin: 2rem auto; // Center horizontally with margin
+  background: white;
+  border-radius: 16px;
+  box-shadow: $shadow;
+  overflow: hidden;
+  
+  @media (max-width: 768px) {
+    height: 90vh;
+    width: 95%;
+    margin: 1rem auto;
+    border-radius: 12px;
+  }
+  
+  @media (max-width: 480px) {
+    height: 95vh;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.chat-header {
+  background: $primary-gradient;
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: $shadow-light;
+  flex-shrink: 0;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    h1 {
+      font-size: 1.3rem; // Smaller font size
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .username {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+  }
+}
+
+.connection-status {
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.connected {
+    background: rgba($success-color, 0.2);
+    color : color.adjust($success-color);
+  }
+
+  &.disconnected {
+    background: rgba($error-color, 0.2);
+    color: color.adjust($error-color,  $lightness: 10%);
+  }
+}
+
+.logout-btn {
+  @include button-style;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  background: rgba(white, 0.2);
+  border: 1px solid rgba(white, 0.3);
+
+  &:hover {
+    background: rgba(white, 0.3);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .chat-header {
+    padding: 0.75rem 1rem;
+    
+    .header-left {
+      h1 {
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  .username {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-header {
+    padding: 0.5rem 0.75rem;
+
+    .header-left {
+      h1 {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .connection-status {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+
+  .logout-btn {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+}

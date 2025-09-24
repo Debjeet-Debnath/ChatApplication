@@ -1,0 +1,105 @@
+// src/styles/InputArea.scss
+@use '../App.scss' as *;
+
+.input-area {
+  background: white;
+  border-top: 1px solid $border-color;
+  padding: 0.75rem; // Reduced padding
+  flex-shrink: 0;
+}
+
+.message-form {
+  width: 100%;
+}
+
+.input-container {
+  display: flex;
+  gap: 0.5rem; // Reduced gap
+  align-items: flex-end;
+}
+
+.message-input {
+  @include input-style;
+  flex: 1;
+  min-height: 40px; // Smaller height
+  resize: none;
+  font-family: inherit;
+  font-size: 0.9rem; // Smaller font
+
+  &::placeholder {
+    color: $text-lighter;
+    font-size: 0.9rem;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.4rem; // Reduced gap
+  align-items: center;
+}
+
+.file-button {
+  @include button-style;
+  padding: 8px;
+  font-size: 1.1rem;
+  background: #4facfe;
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+    background: #3ba1fe;
+  }
+}
+
+.send-button {
+  @include button-style;
+  padding: 8px 16px;
+  height: 40px;
+  min-width: 70px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+// File upload styles
+.file-input {
+  display: none;
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .input-area {
+    padding: 0.5rem;
+  }
+
+  .input-container {
+    gap: 0.4rem;
+  }
+
+  .message-input {
+    min-height: 36px;
+    padding: 8px;
+    font-size: 0.85rem;
+    
+    &::placeholder {
+      font-size: 0.85rem;
+    }
+  }
+
+  .file-button {
+    padding: 6px;
+    font-size: 1rem;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .send-button {
+    padding: 6px 12px;
+    height: 36px;
+    min-width: 60px;
+    font-size: 0.85rem;
+  }
+}
